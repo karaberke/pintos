@@ -7,9 +7,13 @@ Our CS 439 PintOS work progressed through thread scheduling, user programs, virt
 | Thread scheduling and synchronization, including priority donation | [`project-1-threads`](https://github.com/karaberke/pintos/tree/project-1-threads) |
 | User programs and system calls | [`project-2-user-programs`](https://github.com/karaberke/pintos/tree/project-2-user-programs) |
 | Demand-paged virtual memory, frame eviction, swap, lazy loading, and stack growth | [`project-3-virtual-memory`](https://github.com/karaberke/pintos/tree/project-3-virtual-memory) |
-| Extensible files with multilevel indexed inodes and a 64-sector write-behind buffer cache | [`project-4-file-system`](https://github.com/karaberke/pintos/tree/project-4-file-system) |
+| File growth with direct and doubly indirect blocks | [`project-4-file-system`](https://github.com/karaberke/pintos/tree/project-4-file-system) |
 
 The default `main` branch is the file-system submission snapshot. **It does not contain every earlier implementation:** the virtual-memory source and some thread priority-donation code are present in their milestone tags, but absent from the file-system snapshot. The tags preserve the actual submitted states; they are not a claim that all four stages were integrated into one tested build.
+
+## How a file grows
+
+When a write goes past the end of a file, [`inode_write_at`](filesys/inode.c#L320-L358) checks whether it needs more disk blocks. [`reserve_blocks`](filesys/inode.c#L552-L577) fills the inode’s direct pointers first. For larger files, [`indirect_block_access`](filesys/inode.c#L468-L524) uses two levels of pointers to find or allocate a data block.
 
 ## Source and attribution
 
